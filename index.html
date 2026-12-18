@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>前傳</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<button id="fullscreen-btn">⛶</button>
+<div id="custom-drag-ghost"><img id="ghost-img" src="" alt=""></div>
+
+<div id="game-viewport">
+  <div id="game-container"><div id="stage">
+    <div id="walls"></div>
+    <div id="nav-left" class="nav-btn">&lt;</div>
+    <div id="nav-right" class="nav-btn">&gt;</div>
+    <div id="game-subtitle"></div>
+
+    <div id="modal-item-detail" class="modal">
+      <div id="detail-box"><img id="detail-item-img" alt=""></div>
+      <div id="detail-ctrl-panel"><button id="flip-btn">翻面</button></div>
+    </div>
+
+    <div id="modal-tile-board" class="modal">
+      <div id="tile-board-wrapper">
+        <img id="board-img" alt="◆圖板">
+        <div id="tile-board-placed-layer" class="manipulate-layer"><img id="placed-tile-img" alt=""></div>
+      </div>
+    </div>
+
+  </div></div>
+  <div id="inventory-container"><div id="inventory"></div></div>
+
+  <!-- 實驗室（開場／結局）、鐵門、對話框、LOADING。尺寸一律 1680×1026（=遊戲畫面） -->
+  <div id="lab">
+    <div id="lab-view"><div id="lab-rift"><div class="rift-img"></div></div></div>
+    <div id="rift-hit"></div>
+  </div>
+  <div id="doors">
+    <div class="door door-l"></div><div class="door door-r"></div>
+    <div id="door-hint">點擊畫面</div>
+    <div id="end-text"></div>
+    <button id="restart">重新開始</button>
+  </div>
+  <div id="story-ui"><div id="dialog"><div id="dialog-text"></div><div id="nx">▾</div></div></div>
+  <div id="loading"><div id="pct">LOADING 0%</div><div class="bar"><div id="fill"></div></div></div>
+</div>
+
+<div id="flash"></div>   <!-- 白光轉場：蓋住整個視窗 -->
+
+<script src="data.js"></script>
+<script src="story.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
