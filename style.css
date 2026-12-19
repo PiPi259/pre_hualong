@@ -1,0 +1,126 @@
+*{box-sizing:border-box;margin:0;padding:0;user-select:none;-webkit-touch-callout:none}
+body{background:#121218;color:#fff;font-family:'Courier New',monospace;display:flex;justify-content:center;align-items:center;height:100vh;height:100dvh;width:100vw;overflow:hidden}
+#game-viewport{position:relative;width:1680px;height:1026px;transform-origin:center;display:flex;flex-direction:column;background:#000;border:4px solid #2a2a35;box-shadow:0 10px 30px rgba(0,0,0,.8);flex-shrink:0}
+#fullscreen-btn{position:absolute;top:15px;right:20px;background:rgba(44,26,15,.85);color:#d4a017;border:2px solid rgba(212,160,23,.5);padding:6px 14px;font-size:18px;font-family:inherit;cursor:pointer;border-radius:6px;z-index:200}
+#fullscreen-btn:hover{background:rgba(69,43,26,.95);border-color:#f1c40f;color:#f1c40f}
+#game-container,#stage{position:relative;width:1680px;height:936px;overflow:hidden;flex-shrink:0;background:#181820}
+#stage{position:absolute;top:0;left:0}
+#walls,.wall{position:absolute;width:100%;height:100%}
+.wall{display:none;background-size:100% 100%;background-position:center}
+.wall.active{display:block}
+
+#inventory-container{width:1680px;height:90px;background:rgba(44,26,15,.95);border-top:2px solid rgba(212,160,23,.4);display:flex;align-items:center;padding:0 20px;flex-shrink:0;z-index:50;box-shadow:inset 0 4px 10px rgba(0,0,0,.5)}
+#inventory{display:flex;width:100%;height:70px;gap:12px;align-items:center}
+.inv-slot{flex:1;height:66px;background:rgba(69,43,26,.85);border:2px solid rgba(212,160,23,.4);border-radius:6px;display:flex;align-items:center;justify-content:center;cursor:grab;box-shadow:0 4px 6px rgba(0,0,0,.3);touch-action:none}
+.inv-slot:hover{border-color:rgba(241,196,15,.9);background:rgba(92,58,35,.95)}
+.inv-slot img{max-width:80%;max-height:80%;pointer-events:none}
+
+.nav-btn,.nav-down-btn{position:absolute;background:rgba(0,0,0,.5);color:#fff;font-size:36px;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:40}
+.nav-btn:hover,.nav-down-btn:hover{background:rgba(0,0,0,.8)}
+.nav-btn{top:50%;transform:translateY(-50%);width:60px;height:100px}
+#nav-left{left:0;border-radius:0 8px 8px 0}
+#nav-right{right:0;border-radius:8px 0 0 8px}
+.nav-down-btn{bottom:30px;left:50%;transform:translateX(-50%);width:100px;height:60px;border-radius:8px}
+
+.hotspot{position:absolute;cursor:pointer;transition:transform .15s}
+.hotspot:hover{transform:scale(1.05)}
+.hotspot img{width:100%;height:100%;object-fit:contain}
+
+.modal{display:none;position:absolute;top:0;left:0;width:1680px;height:936px;justify-content:center;align-items:center;flex-direction:column}
+.modal{background:rgba(0,0,0,.85);z-index:100}
+#modal-tile-board{background:rgba(15,15,20,.95);z-index:110}
+#detail-box{width:750px;height:630px;display:flex;justify-content:center;align-items:center;cursor:pointer}
+#detail-item-img{max-width:95%;max-height:95%;object-fit:contain}
+#detail-ctrl-panel{margin-top:15px;display:none}
+#flip-btn{padding:10px 24px;font-size:18px;background:#2a2a38;color:#fff;border:1px solid #777;border-radius:6px;cursor:pointer}
+#tile-board-wrapper{position:relative;width:700px;height:500px;display:flex;justify-content:center;align-items:center}
+#board-img{max-width:90%;max-height:90%;object-fit:contain}
+.manipulate-layer{position:absolute;cursor:grab;display:none;justify-content:center;align-items:center;touch-action:none}
+.manipulate-layer img{width:100%;height:auto;pointer-events:none}
+#tile-board-placed-layer{width:317.6px;top:133px;left:191px}
+
+#game-subtitle{position:absolute;bottom:30px;width:100%;text-align:center;font-size:26px;letter-spacing:3px;text-shadow:0 0 12px rgba(255,255,255,.9);pointer-events:none;opacity:0;transition:opacity .5s;z-index:300}
+#custom-drag-ghost{position:fixed;width:50px;height:50px;pointer-events:none;transform:translate(-50%,-50%);display:none;z-index:9999}
+#custom-drag-ghost img{width:100%;height:100%;object-fit:contain}
+
+#safe-box{display:none;position:absolute;top:520px;left:700px;width:280px;height:120px;flex-direction:column;gap:10px;z-index:45;align-items:center;justify-content:center}
+#safe-input{font-size:26px;text-align:center;width:200px;padding:6px;letter-spacing:4px;background:#111;color:#fff;border:1px solid #666}
+#safe-box button{padding:6px 20px;font-size:16px;background:#6d4c41;color:#fff;border:none;cursor:pointer;border-radius:4px}
+#basket-area{position:absolute;top:330px;left:660px;width:360px;height:280px;cursor:pointer;display:flex;justify-content:center;align-items:center}
+#basket-fruit{max-width:70%;max-height:70%;object-fit:contain;display:none}
+#overlay-layer{width:560px;top:200px;left:560px}
+
+
+#flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:10000}
+
+/* 實驗室 / 鐵門 / 對話框：只蓋住場景區 1680×936，不蓋最下面的道具欄；LOADING 蓋滿 1680×1026 */
+:root{--story-font:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;--dlg-font:34px;--dlg-h:175px}
+#lab,#doors,#story-ui,#loading{position:absolute;left:0;top:0;width:1680px;height:936px;font-family:var(--story-font)}
+#loading{height:1026px}
+#lab{z-index:500;overflow:hidden;background:#1b2129}
+#lab-view{position:absolute;inset:0;background-size:100% 100%;background-color:#2b3543}
+#lab-view.blur{filter:blur(16px) brightness(1.7)}
+#lab-rift{position:absolute;inset:0;pointer-events:none;opacity:var(--faint,.55);transition:opacity .6s ease}
+#lab-rift.on{opacity:.95}
+#lab-rift.gone{opacity:0}
+.rift-img{width:100%;height:100%;display:block;animation:riftpulse 2.6s ease-in-out infinite alternate}
+#lab-rift.on .rift-img{animation-duration:1.2s}
+@keyframes riftpulse{from{opacity:.75;transform:scale(.97)}to{opacity:1;transform:scale(1.03)}}
+#rift-hit{position:absolute;border-radius:50%;pointer-events:none}
+#rift-hit.on{pointer-events:auto;cursor:pointer}
+
+#doors{z-index:600;overflow:hidden}   /* 門滑到場景邊緣就被切掉，不會跑到黑邊上 */
+#doors.open{pointer-events:none}
+.door{position:absolute;top:0;width:840px;height:936px;will-change:transform;
+  background:var(--img,none) 0 0/100% 100% no-repeat,
+    repeating-linear-gradient(45deg,#e8b923 0 12px,#2b2f36 12px 24px) var(--hz) top/18px 100% no-repeat,
+    repeating-linear-gradient(0deg,transparent 0 168px,rgba(40,50,60,.5) 168px 172px),
+    linear-gradient(90deg,#8f9ba8,#c5cfd8 40%,#a8b4bf 70%,#7c8896);
+  box-shadow:inset 0 0 0 8px #56626f,inset 0 0 0 12px #2c333b}
+.door-l{left:0;--hz:right}
+.door-r{right:0;--hz:left}
+#doors.open .door-l{transform:translateX(-100%)}
+#doors.open .door-r{transform:translateX(100%)}
+#door-hint{position:absolute;left:0;right:0;bottom:72px;text-align:center;font-size:40px;letter-spacing:7px;color:#e6eef5;text-shadow:0 0 10px #2c333b;opacity:0;transition:opacity .6s;pointer-events:none}
+#door-hint.on{opacity:1;animation:bl 1.4s infinite alternate}
+@keyframes bl{from{opacity:.25}to{opacity:1}}
+#end-text{position:absolute;top:42%;width:100%;text-align:center;font-size:40px;letter-spacing:8px;color:#e6eef5;text-shadow:0 0 10px #2c333b}
+#restart{position:absolute;left:50%;bottom:92px;transform:translateX(-50%);font:inherit;font-size:37px;padding:13px 34px;border:0;border-radius:13px;background:#1e2a36;color:#e6eef5;cursor:pointer;opacity:0;pointer-events:none;transition:opacity 1.2s ease}
+
+#story-ui{z-index:700;pointer-events:none}
+#dialog{position:absolute;left:101px;right:101px;bottom:40px;height:var(--dlg-h);box-sizing:border-box;padding:calc((var(--dlg-h) - var(--dlg-font)*3.2)/2) 38px;background:rgba(8,12,18,.86);border:1px solid rgba(255,255,255,.25);border-radius:17px;color:#e8eef5;opacity:0;transition:opacity .4s}
+#dialog.show{opacity:1}
+#dialog-text{font-size:var(--dlg-font);line-height:1.6;white-space:pre-line}
+#nx{position:absolute;right:26px;bottom:12px;font-size:26px;animation:bl 1s infinite alternate}
+
+#loading{z-index:800;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .9s ease}
+#loading.hide{opacity:0;pointer-events:none}
+#pct{font-size:34px;letter-spacing:5px;color:#8fa3b5}
+#loading .bar{width:605px;height:12px;background:#222;margin-top:40px}
+#fill{height:100%;width:0;background:#9fd4ff}
+
+/* 開場／結局期間，道具欄照常顯示但不能操作 */
+.story:not(.handover) #inventory-container{pointer-events:none}
+
+/* 場景背景改用 <img decoding=sync>：換場景時不會黑一下、閃一下 */
+.wall img.bg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;-webkit-user-drag:none}
+#lab-bg{position:absolute;inset:0;width:100%;height:100%;display:block}
+
+/* 人像：在對話框前面，貼場景區右下角 */
+#portrait{position:absolute;right:var(--p-right,0);bottom:var(--p-bottom,0);height:var(--p-h,490px);aspect-ratio:2/3;opacity:0;pointer-events:none;transition:opacity .35s ease,transform .9s ease-in}
+#portrait.show{opacity:1}
+#portrait.out{transform:translateX(105%)}
+#portrait img{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .25s ease}
+#portrait img.on{opacity:1}
+#portrait.glow{filter:drop-shadow(0 0 14px rgba(160,215,255,.95));animation:glowp 1.2s ease-in-out infinite alternate}
+@keyframes glowp{from{filter:drop-shadow(0 0 6px rgba(160,215,255,.5))}to{filter:drop-shadow(0 0 22px rgba(190,230,255,1))}}
+#story-ui.pshow #dialog{padding-right:380px}          /* 人像在場時，字不要跑到他身上 */
+#hand-hint{position:absolute;left:0;right:360px;bottom:70px;text-align:center;font-size:34px;letter-spacing:3px;color:#e6eef5;text-shadow:0 0 10px #2c333b;opacity:0;transition:opacity .5s}
+#hand-hint.on{opacity:1}
+body.handover #portrait{pointer-events:none}
+
+/* 有存檔時，拉門畫面的選項 */
+#door-choice{display:none;position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);justify-content:center;gap:40px}
+#door-choice.on{display:flex}
+#door-choice button{font:inherit;font-size:34px;padding:16px 42px;border:0;border-radius:13px;background:#1e2a36;color:#e6eef5;cursor:pointer}
+#door-choice button:hover{background:#2c3e50}
